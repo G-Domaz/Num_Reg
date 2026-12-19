@@ -1,0 +1,73 @@
+/* رأس مختصر */
+.topbar, .result-banner, .permit-bar { display: none !important; }
+main { padding: 10px 12px 20px; }
+.wrap > .inner { padding: 12px 16px 0; }
+.idc-head { padding: 6px 16px 10px; }
+.idc-head img { height: 42px; }
+.idc-title { padding: 6px 16px 0; color: var(--blue); }
+.idc-title .pill { background: #fff; border-color: #c5d6f8; color: var(--navy); }
+
+/* خلفية فاتحة بدون علامة التاريخ */
+.idcard { background: linear-gradient(180deg, #f7faff, #e8f0ff); color: var(--navy); border: 1px solid #c5d6f8; }
+.wm { display: none; }
+
+/* البيانات في ثلاثة أعمدة */
+.idc-body { grid-template-columns: 96px 1fr; gap: 16px; padding: 8px 16px; }
+.photo { width: 96px; height: 112px; }
+.who h3 { color: var(--navy); font-size: 1.6rem; margin-bottom: 4px; }
+.who .seat-row { margin-bottom: 6px; }
+.seatbox .n { font-size: 2.2rem; padding: 6px 18px; }
+.who .chips { grid-template-columns: repeat(3, 1fr); gap: 0 14px; }
+.row, .row.full { grid-column: auto; border-top-color: #cbd9f5; color: var(--muted); padding: 3px 0; }
+.row b { color: var(--navy); }
+
+/* اللجنة والقاعة داخل البطاقة */
+.idcard .facts { margin: 0; padding: 0 16px 8px; gap: 8px; }
+.idcard .fact { padding: 5px 12px; display: flex; justify-content: space-between; align-items: center; }
+
+/* باركود صغير بدون تاريخ أو توقيت */
+.idc-bc { padding: 8px 16px; }
+.bc-wrap { border-width: 1px; padding: 6px; }
+.bars { height: 34px; max-width: 280px; margin: auto; }
+.bc-code { font-size: .8rem; }
+.bc-badge, .bc-note, .idc-foot { display: none !important; }
+
+/* الأزرار أسفل الباركود */
+.idcard .actions { margin: 0; padding: 8px 16px 10px; gap: 8px; justify-content: center; background: #fff; }
+.idcard .actions { flex-wrap: nowrap; border-top: 1px solid #d7e0f0; }
+.idcard .actions .btn { flex: 1 1 0; width: auto; min-width: 0; max-width: 220px; padding: 8px 10px; font-size: .86rem; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .idc-body { grid-template-columns: 1fr; }
+  .who .chips { grid-template-columns: 1fr 1fr; }
+  .idcard .actions { gap: 6px; padding-inline: 8px; }
+  .idcard .actions .btn { padding: 8px 4px; font-size: .74rem; }
+}
+@media print {
+  .idcard .actions { display: none !important; }
+}
+
+/* ===== الموبايل والتابلت: خانة الاستعلام تظهر أولاً ===== */
+@media screen and (max-width: 1060px) {
+  .stage { display: flex; flex-direction: column; min-height: 0; flex: none; margin-block: 10px; }
+  .stage::before {
+    content: "بوابة الاستعلام عن أرقام الجلوس";
+    order: -2; min-height: 112px; display: flex; align-items: flex-end; justify-content: center;
+    padding: 10px 14px; color: #fff; font: 700 1.45rem/1.4 'Amiri', serif; text-align: center;
+    border-bottom: 4px solid var(--gold);
+    background: linear-gradient(180deg, rgba(4,17,54,.05) 30%, rgba(4,17,54,.9)), url('campus.jpg') center 30% / cover;
+  }
+  .formside { order: -1; padding: 10px; }
+  .fcard { padding: 14px 16px; }
+  .fhead { margin-bottom: 8px; }
+  .fico { display: none; }
+  .nid { padding: 10px 8px; font-size: 1.35rem; }
+  .count { margin-bottom: 10px; }
+  .btn { padding: 11px 14px; }
+  .trust { margin-top: 12px; padding-top: 10px; }
+  .hero { min-height: 0; padding: 14px 14px 18px; gap: 0; }
+  .hero-photo, .hero::before, .crest-row, .hero h2, .hero .lead { display: none; }
+  .steps { grid-template-columns: 1fr; gap: 8px; }
+  .steps li { flex-direction: row; align-items: center; padding: 8px 12px; }
+  .steps b { flex: none; }
+}
